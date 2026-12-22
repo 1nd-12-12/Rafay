@@ -31,6 +31,18 @@ footer{padding:40px;color:#ff9db5;font-family:'Great Vibes',cursive;font-size:35
 .special-letter p{max-width:100%;font-size:clamp(18px,4vw,22px);line-height:1.9;text-align:center;color:#f5dfe6}
 .special-letter .message-line{margin:0 0 12px}
 .special-letter .message-line:last-child{margin-bottom:0}
+.photo-gallery{width:min(900px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.photo-card{margin:0;padding:10px;background:#210b16;border:1px solid #a83a5d;border-radius:18px;box-shadow:0 0 28px #ff174422;overflow:hidden}
+.photo-card img{display:block;width:100%;height:clamp(210px,38vw,390px);object-fit:cover;border-radius:12px}
+.photo-card figcaption{color:#ffb3c6;font-size:21px;padding:12px 4px 4px}
+.love-question{max-width:650px;width:100%;padding:30px 20px;border:1px solid #a83a5d;border-radius:22px;background:linear-gradient(145deg,#2a0b1b,#160610);box-shadow:0 0 40px #ff174433;margin-top:20px;overflow:visible}
+.love-question p{margin:0 auto 20px}
+.love-buttons{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;min-height:90px;flex-wrap:wrap}
+.love-buttons button{position:relative;transform-origin:center;white-space:nowrap}
+#loveYes{z-index:2;background:linear-gradient(135deg,#d00050,#ff6b91)}
+#loveNo{z-index:3;background:linear-gradient(135deg,#55404a,#80616d)}
+#loveAnswer{min-height:32px;margin-top:14px;color:#ffabc1}
+@media(max-width:560px){.photo-gallery{grid-template-columns:1fr}.photo-card img{height:300px}.love-question{padding:24px 14px}}
 @media(max-width:480px){section{padding:70px 16px}.letter{padding:22px}.letter p{font-size:18px}.question{padding:22px}h2{font-size:47px}.urdu{font-size:23px}}
 </style>
 </head>
@@ -69,6 +81,23 @@ footer{padding:40px;color:#ff9db5;font-family:'Great Vibes',cursive;font-size:35
 <p class="message-line">Tum bohat bohat bohat ziada achay ho yaawr 🥹💗</p>
 <p class="message-line">Jitna kahun utna Kam hai ❤️‍🩹✨</p>
 <p class="message-line">Thnx Meri Zindagi main aanay kaliyeh 🫂❤️🌹</p>
+</div>
+</section>
+
+<!-- TWO PERSONAL PHOTOS: upload photo1.jpg and photo2.jpg to the same GitHub folder as index.html -->
+<section id="our-photos">
+<h2>Our Little Memories 📸</h2>
+<div class="divider"></div>
+<p>Two pictures, countless feelings. ❤️</p>
+<div class="photo-gallery">
+  <figure class="photo-card">
+    <img src="photo1.jpg" alt="A special memory together - photo one" loading="lazy">
+    <figcaption>One of my favourite moments 💗</figcaption>
+  </figure>
+  <figure class="photo-card">
+    <img src="photo2.jpg" alt="A special memory together - photo two" loading="lazy">
+    <figcaption>A memory close to my heart 🌹</figcaption>
+  </figure>
 </div>
 </section>
 
@@ -119,6 +148,20 @@ footer{padding:40px;color:#ff9db5;font-family:'Great Vibes',cursive;font-size:35
 <p id="answerText" style="color:#ff91aa;margin-top:20px"></p>
 </section>
 
+<!-- DO YOU LOVE ME -->
+<section id="do-you-love-me">
+<h2>One Tiny Question... 🥺</h2>
+<div class="divider"></div>
+<div class="love-question">
+  <p style="font-family:'Great Vibes',cursive;color:#ff9db5;font-size:clamp(38px,8vw,58px)">Do you love me, Rafay? ❤️</p>
+  <div class="love-buttons">
+    <button id="loveYes" onclick="loveMeYes()">YES ❤️</button>
+    <button id="loveNo" onclick="loveMeNo()">NO 🙈</button>
+  </div>
+  <p id="loveAnswer" aria-live="polite"></p>
+</div>
+</section>
+
 <!-- FINAL -->
 <section>
 <h2>One Last Question...</h2>
@@ -148,6 +191,27 @@ function loveBomb(){
  for(let i=0;i<100;i++)setTimeout(heart,i*50);
 }
 function answer(msg){document.getElementById('answerText').innerText=msg;}
+let noClicks = 0;
+function loveMeNo(){
+ noClicks++;
+ const yes=document.getElementById('loveYes');
+ const no=document.getElementById('loveNo');
+ const answer=document.getElementById('loveAnswer');
+ const scale=1 + noClicks*0.28;
+ yes.style.transform=`scale(${scale})`;
+ answer.innerText=['Are you sure? 🥺','Think once more... 💗','My heart is waiting... 🌹','The YES is getting bigger! 🙈'][Math.min(noClicks-1,3)];
+ if(noClicks>=5){
+   yes.style.transform='scale(2.35)';
+   yes.style.zIndex='5';
+   no.style.opacity='0';
+   no.style.pointerEvents='none';
+   answer.innerText='Looks like YES took over the screen! ❤️🥹';
+ }
+}
+function loveMeYes(){
+ document.getElementById('loveAnswer').innerText='You just made my whole world brighter! I love you, Rafay! ❤️🌹';
+ for(let i=0;i<65;i++)setTimeout(heart,i*45);
+}
 function finalYes(){
  document.getElementById('finalMessage').innerHTML='Ammara\'s heart is smiling right now! ❤️<br><br>Thank you for making this moment beautiful, Rafay. 🌹';
  for(let i=0;i<100;i++)setTimeout(heart,i*40);
